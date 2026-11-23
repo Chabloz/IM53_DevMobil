@@ -17,8 +17,11 @@ wsServer.addRpc('ask', (_, clientMeta) => {
     throw WSServerError('error ....');
   }
   speakers.push(id);
+  wsServer.pub('speakers-list', speakers);
   return speakers;
 })
+
+wsServer.addChannel('speakers-list', { usersCanPub: false});
 
 wsServer.start();
 

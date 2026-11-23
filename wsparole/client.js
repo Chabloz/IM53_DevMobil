@@ -10,3 +10,8 @@ console.log(speakers);
 
 const result = await ws.rpc('ask');
 console.log(result);
+
+await ws.sub('speakers-list', (speakers) => {
+  console.log(speakers);
+});
+
