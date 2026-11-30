@@ -1,0 +1,21 @@
+{
+  "name": "ws-chat",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "ws-chat": "node --watch server/wsChatServer.mjs",
+    "start": "node server/wsChatServer.mjs"
+  },
+  "dependencies": {
+    "vue": "^3.5.46",
+    "wsmini": "^1.3.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.0.11",
+    "vite": "^8.4.0"
+  }
+}

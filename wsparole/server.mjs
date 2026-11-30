@@ -21,7 +21,16 @@ wsServer.addRpc('ask', (_, clientMeta) => {
   return speakers;
 })
 
-wsServer.addChannel('speakers-list', { usersCanPub: false});
+wsServer.addChannel('speakers-list', {
+  usersCanPub: false,
+  hookUnsub: ({ id }) => {
+    const ind = speakers.findIndex(cid => cid === id);
+    if (ind !== -1) {
+      speakers.splice(ind, 1);
+      wsServer.pub('speakers-list', speakers);
+    }
+  }
+});
 
 wsServer.start();
 
